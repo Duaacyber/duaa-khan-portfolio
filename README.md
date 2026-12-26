@@ -14,11 +14,7 @@ step, no paid libraries.
 
 ## Live Demo
 
-🔗 **GitHub Pages:** `https://duaacyber.github.io/<your-repo-name>/`
-
-> Replace `<your-repo-name>` after you enable GitHub Pages (see below).
-
----
+🔗 **GitHub Pages:** https://github.com/Duaacyber/duaa-khan-portfolio
 
 ## Highlights
 
