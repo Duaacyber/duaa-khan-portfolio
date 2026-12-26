@@ -781,10 +781,6 @@ section[id] { scroll-margin-top: 84px; }
 
 .facts strong { font-weight: 500; text-align: right; }
 
-/* Optional gallery */
-.gallery-block { margin-top: 2.6rem; }
-.gallery-block.hidden { display: none; }
-
 .gallery-title {
   font-size: 0.95rem;
   letter-spacing: 0.02em;
@@ -811,12 +807,6 @@ section[id] { scroll-margin-top: 84px; }
   border: 1px solid var(--border);
   transition: transform 0.35s ease, border-color 0.35s ease,
               box-shadow 0.35s ease;
-}
-
-.gallery-grid img:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-hi);
-  box-shadow: 0 18px 40px -26px rgba(0, 229, 255, 0.8);
 }
 
 /* ══════════════════════════════════════════
@@ -1695,5 +1685,154 @@ section[id] { scroll-margin-top: 84px; }
         </div>
       </div>
     </section>
+  </main>
 
-  </
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <strong>DUAA KHAN</strong>
+          <p>Aspiring Cybersecurity Professional | Blue Team / Defensive Security</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/Duaacyber" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/duaa-khann/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="mailto:duaakhanswati@gmail.com">Email</a>
+        </div>
+      </div>
+      <p class="footer-note">© 2026 Duaa Khan</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Show sections on scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    });
+    items.forEach(el => io.observe(el));
+  } else {
+    items.forEach(el => el.classList.add('in'));
+  }
+
+  // Mobile menu and navbar
+  const btn = document.getElementById('menuBtn');
+  const links = document.getElementById('navLinks');
+  btn.addEventListener('click', () => {
+    btn.setAttribute('aria-expanded', links.classList.toggle('open'));
+  });
+  links.addEventListener('click', e => {
+    if (e.target.tagName === 'A') {
+      links.classList.remove('open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+
+  // Terminal typing
+  const typed = document.getElementById('typed');
+  const text = '$ whoami\nDuaa Khan\n$ focus\nBlue Team / Defensive Security\n$ skills\nPython, Java, C++, Linux, Bash';
+  if (calm) {
+    typed.textContent = text;
+  } else {
+    let i = 0;
+    (function type() {
+      typed.textContent = text.slice(0, i);
+      if (i++ < text.length) setTimeout(type, 40);
+    })();
+  }
+
+  // Photo fallback
+  const photo = document.getElementById('heroPhoto');
+  const noPhoto = () => {
+    photo.style.display = 'none';
+    document.getElementById('photoPlaceholder').style.display = 'flex';
+  };
+  photo.addEventListener('error', noPhoto);
+  if (photo.complete && !photo.naturalWidth) noPhoto();
+
+  // Card glow follows the mouse
+  document.querySelectorAll('.glass-card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // Photo parallax
+  if (!calm) {
+    const stage = document.getElementById('photoStage');
+    window.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 16;
+      const y = (e.clientY / window.innerHeight - 0.5) * 16;
+      stage.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    });
+  }
+
+  // Animated circuit background
+  const canvas = document.getElementById('bg-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h, traces;
+
+  function setup() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+    traces = [];
+    const count = Math.min(40, Math.floor(w / 35));
+    for (let n = 0; n < count; n++) {
+      const x = Math.random() * w, y = Math.random() * h;
+      const dx = (Math.random() < 0.5 ? -1 : 1) * (60 + Math.random() * 120);
+      const dy = (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 100);
+      traces.push({
+        pts: [[x, y], [x + dx, y], [x + dx, y + dy]],
+        t: Math.random(),
+        speed: 0.002 + Math.random() * 0.004
+      });
+    }
+  }
+
+  function dot(x, y, r, color) {
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    traces.forEach(tr => {
+      const [a, b, c] = tr.pts;
+      ctx.beginPath();
+      ctx.moveTo(a[0], a[1]);
+      ctx.lineTo(b[0], b[1]);
+      ctx.lineTo(c[0], c[1]);
+      ctx.strokeStyle = 'rgba(30,144,255,0.18)';
+      ctx.stroke();
+      dot(a[0], a[1], 2.5, 'rgba(30,144,255,0.45)');
+      dot(c[0], c[1], 2.5, 'rgba(30,144,255,0.45)');
+
+      tr.t = (tr.t + tr.speed) % 1;
+      const first = tr.t < 0.5;
+      const p = first ? tr.t * 2 : (tr.t - 0.5) * 2;
+      const from = first ? a : b, to = first ? b : c;
+      dot(from[0] + (to[0] - from[0]) * p, from[1] + (to[1] - from[1]) * p, 2, '#00E5FF');
+    });
+    if (!calm) requestAnimationFrame(draw);
+  }
+
+  setup();
+  draw();
+  window.addEventListener('resize', () => { setup(); if (calm) draw(); });
+})();
+</script>
+</body>
+</html>
